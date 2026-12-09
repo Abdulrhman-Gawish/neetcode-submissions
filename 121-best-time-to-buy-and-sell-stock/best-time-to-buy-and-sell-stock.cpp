@@ -1,17 +1,18 @@
 class Solution {
 public:
-    int maxProfit(vector<int>& vec) {
-        int minn = 1e5 + 5;
-        int maxx = -1;
+    int maxProfit(vector<int>& prices) {
+        int l = 0, r = 1;
         int ans = 0;
-        for (int i = 0; i < vec.size(); i++) {
-            if (vec[i] < minn) {
-                minn = vec[i];
-            } else {
-                int profit = vec[i] - minn;
+        while (r < prices.size()) {
+            if (prices[l] < prices[r]) {
+                int profit = prices[r] - prices[l];
                 ans = max(ans, profit);
+            } else {
+                l = r;
             }
+            r++;
         }
+
         return ans;
     }
 };
