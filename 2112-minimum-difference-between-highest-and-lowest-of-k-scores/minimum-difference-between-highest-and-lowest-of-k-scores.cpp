@@ -2,12 +2,14 @@ class Solution {
 public:
     int minimumDifference(vector<int>& nums, int k) {
         sort(nums.begin(), nums.end());
-        int ans = 10000002;
-        int i = 0, j = k - 1;
-        while (j < nums.size()) {
-            ans = min(ans, abs(nums[i] - nums[j]));
-            i++, j++;
+
+        if (k == 1)
+            return 0;
+
+        int diff = 1e5+3;
+        for(int i = 0; i <= nums.size() - k; i++){
+            diff = min(diff, abs(nums[i] - nums[i+k-1]));
         }
-        return ans;
+        return diff;
     }
 };
