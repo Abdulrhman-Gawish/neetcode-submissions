@@ -1,24 +1,18 @@
-
 class Solution {
 public:
     vector<int> rearrangeArray(vector<int>& nums) {
+        // should middle element dayman bigger than i - 1 and i + 1;
+
         int n = nums.size();
-        vector<int> ans(n);
+        for (int i = 1; i < n; i += 2) {
+            if (nums[i] > nums[i - 1]) {
+                swap(nums[i], nums[i - 1]);
+            }
 
-        sort(nums.begin(), nums.end());
-
-        int i = 0;
-
-        for (int j = 0; j < n; j += 2) {
-            ans[j] = nums[i];
-            i++;
+            if (i + 1 < n and nums[i] > nums[i + 1]) {
+                swap(nums[i], nums[i + 1]);
+            }
         }
-
-        for (int j = 1; j < n; j += 2) {
-            ans[j] = nums[i];
-            i++;
-        }
-
-        return ans;
+        return nums;
     }
 };
